@@ -1,0 +1,29 @@
+# Render Blueprint starter. Redis should be provisioned as a managed Redis-compatible
+# service and REDIS_URL set for every service before deploying.
+services:
+  - type: web
+    name: blinkit-catalog
+    runtime: docker
+    dockerfilePath: ./catalog/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: REDIS_URL
+        sync: false
+  - type: web
+    name: blinkit-inventory
+    runtime: docker
+    dockerfilePath: ./inventory/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: REDIS_URL
+        sync: false
+  - type: web
+    name: blinkit-checkout
+    runtime: docker
+    dockerfilePath: ./checkout/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: REDIS_URL
+        sync: false
+      - key: INVENTORY_URL
+        sync: false

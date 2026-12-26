@@ -1,0 +1,3 @@
+Blinkit Flash Sale is a backend prototype designed to prevent inventory overselling during high-traffic festival sales using atomic stock reservations with expiry.
+It uses separate Catalog, Inventory, Checkout and Worker services, Redis caching, Redis Streams messaging, and a Saga workflow with compensation on payment failure.
+Next, I would add durable order storage, secure authentication, real payment integration, observability, and benchmark the system under realistic 3,000-requests-per-second traffic.
